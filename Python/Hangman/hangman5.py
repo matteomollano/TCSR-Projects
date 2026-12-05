@@ -13,22 +13,33 @@ def main():
     underscores = ["_"] * len(random_word)
     letter_bank = []
 
-    current_word = " ".join(underscores)
-    print(current_word)
+    attempts = 6
+    while attempts > 0:
+        current_word = " ".join(underscores)
+        print(current_word)
 
-    guess = get_letter()
-    while guess in letter_bank:
         guess = get_letter()
+        while guess in letter_bank:
+            guess = get_letter()
 
-    letter_bank.append(guess)
+        letter_bank.append(guess)
 
-    for i in range(len(random_word)):
-        if guess == random_word[i]:
-            underscores[i] = guess
+        if guess in random_word:
+            for i in range(len(random_word)):
+                if guess == random_word[i]:
+                    underscores[i] = guess
+        else:
+            attempts -= 1
 
-    current_word = " ".join(underscores)
-    print(current_word)
-    print(f"\n Letter bank: {letter_bank}")
+        if "".join(underscores) == random_word:
+            print(f"You won, the word was {random_word}")
+            break
+
+        print(f"\nLetter bank: {letter_bank}")
+        print(f"Attempts left: {attempts}")
+
+    if attempts == 0:
+        print(f"You lost, the word was {random_word}")
 
 
 if __name__ == "__main__":
