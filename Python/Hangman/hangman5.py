@@ -5,7 +5,18 @@ def get_random_word():
     return response['data'][0]['word']
 
 def get_letter():
-    guess = input("Guess a letter: ")
+    while True:
+        guess = input("Guess a letter: ")
+        if len(guess) > 1:
+            print("You must enter only one letter.")
+            continue
+
+        if not guess.isalpha():
+            print("You cannot enter a number. Letter only.")
+            continue
+
+        break
+
     return guess
 
 def main():
@@ -20,6 +31,7 @@ def main():
 
         guess = get_letter()
         while guess in letter_bank:
+            print("You cannot guess the same letter.")
             guess = get_letter()
 
         letter_bank.append(guess)
