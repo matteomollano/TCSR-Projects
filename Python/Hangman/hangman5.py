@@ -6,13 +6,13 @@ def get_random_word():
 
 def get_letter():
     while True:
-        guess = input("Guess a letter: ")
-        if len(guess) > 1:
-            print("You must enter only one letter.")
+        guess = input("Guess a letter: ").strip().lower()
+        if len(guess) != 1:
+            print("Enter exactly one letter.")
             continue
 
-        if not guess.isalpha():
-            print("You cannot enter a number. Letter only.")
+        if not ("a" <= guess <= "z"):
+            print("Enter a letter from a to z.")
             continue
 
         break
@@ -44,10 +44,10 @@ def main():
             attempts -= 1
 
         if "".join(underscores) == random_word:
-            print(f"You won, the word was {random_word}")
+            print(f"You won, the word was {random_word}!")
             break
 
-        print(f"\nLetter bank: {letter_bank}")
+        print(f"\nLetter bank: {", ".join(letter_bank)}")
         print(f"Attempts left: {attempts}")
 
     if attempts == 0:
